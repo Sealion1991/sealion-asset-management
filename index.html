@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="シーライオンアセットマネジメント合同会社。コンサルタント・医師などの高所得者、経営者・地主などの富裕層のための、実需高級マンション仲介と一棟収益不動産投資アドバイザリー。">
+<meta property="og:title" content="SEA LION ASSET MANAGEMENT | シーライオンアセットマネジメント合同会社">
+<meta property="og:description" content="同じ資産背景、同じ経歴のパートナーだからこそ、分かることがある。代表自身15回購入・9回売却、税前確定利益3億円超の不動産投資実績を持つ、少数精鋭の不動産アドバイザリー。">
+<meta property="og:type" content="website">
+<title>SEA LION ASSET MANAGEMENT | シーライオンアセットマネジメント合同会社</title>
+
+<!-- Fonts (DESIGN.md 2.4 タイポグラフィ) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DESIGN TOKENS  (source: DESIGN.md — Private Banking Night)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+  /* colors */
+  --c-bg:          #1B1815;
+  --c-bg-alt:      #121009;
+  --c-ink:         #ECE6D8;
+  --c-ink-soft:    #9C927E;
+  --c-dark:        #0A0906;
+  --c-dark-text:   #ECE6D8;
+  --c-dark-soft:   #8A806C;
+  --c-accent:      #C9A227;
+  --c-accent-soft: #E3C468;
+  --c-line:        #332C1E;
+  --c-line-dark:   #241F14;
+
+  /* typography */
+  --font-serif: 'Zen Old Mincho', 'Hiragino Mincho ProN', serif;
+  --font-sans:  'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Zen Old Mincho', serif;
+
+  /* spacing */
+  --sp-xs: 8px;  --sp-sm: 16px;  --sp-md: 24px;
+  --sp-lg: 40px; --sp-xl: 64px; --sp-xxl: 120px;
+
+  /* layout */
+  --max-w: 1240px;
+  --header-h: 88px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ━━━ RESET ━━━ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-sans);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  line-height: 1.9;
+  font-size: 18px;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; }
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--sp-lg);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--c-accent);
+  margin-bottom: var(--sp-sm);
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--c-accent);
+}
+
+/* ━━━ SCROLL REVEAL ━━━ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+.reveal-group > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal-group.in-view > * { opacity: 1; transform: translateY(0); }
+.reveal-group.in-view > *:nth-child(2) { transition-delay: 0.12s; }
+.reveal-group.in-view > *:nth-child(3) { transition-delay: 0.24s; }
+.reveal-group.in-view > *:nth-child(4) { transition-delay: 0.36s; }
+
+/* ━━━ HEADER ━━━ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  background: rgba(27, 24, 21, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-line);
+  transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.site-header.is-scrolled {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.site-header .wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo-en {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+.logo-jp {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--c-ink-soft);
+  margin-top: 2px;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
+.main-nav a {
+  position: relative;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: var(--c-accent);
+  transition: right 0.3s var(--ease);
+}
+.main-nav a:hover::after { right: 0; }
+.header-cta {
+  border: 1px solid var(--c-ink);
+  padding: 10px 22px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  background: transparent;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  white-space: nowrap;
+}
+.header-cta:hover {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-dark);
+}
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+}
+.nav-toggle span {
+  width: 26px;
+  height: 1px;
+  background: var(--c-ink);
+}
+
+/* ━━━ FOOTER ━━━ */
+.site-footer {
+  background: var(--c-dark);
+  color: var(--c-dark-text);
+  padding: var(--sp-xxl) 0 var(--sp-lg);
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--sp-xl);
+  padding-bottom: var(--sp-xl);
+  border-bottom: 1px solid var(--c-line-dark);
+}
+.footer-top .logo-en { color: var(--c-dark-text); }
+.footer-top .logo-jp { color: var(--c-dark-soft); }
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  max-width: 360px;
+  margin-top: var(--sp-sm);
+  color: var(--c-dark-text);
+}
+.footer-nav {
+  display: flex;
+  gap: var(--sp-xl);
+  flex-wrap: wrap;
+}
+.footer-nav-col h4 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--c-accent-soft);
+  margin-bottom: var(--sp-sm);
+}
+.footer-nav-col a,
+.footer-nav-col p {
+  display: block;
+  font-size: 14px;
+  color: var(--c-dark-soft);
+  margin-bottom: 8px;
+}
+.footer-nav-col a:hover { color: var(--c-dark-text); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  padding-top: var(--sp-md);
+  font-size: 12px;
+  color: var(--c-dark-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ━━━ HERO ━━━ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background: var(--c-bg);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--sp-xl);
+  align-items: center;
+  width: 100%;
+}
+.hero-copy h1 {
+  font-size: clamp(30px, 4.4vw, 60px);
+  font-weight: 500;
+  color: var(--c-ink);
+  margin-bottom: var(--sp-md);
+}
+.hero-copy h1 em {
+  font-style: normal;
+  color: var(--c-accent);
+}
+.hero-copy p {
+  max-width: 520px;
+  font-size: 17px;
+  color: var(--c-ink-soft);
+  margin-bottom: var(--sp-lg);
+}
+.hero-cta-row {
+  display: flex;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--c-ink);
+  transition: all 0.3s var(--ease);
+}
+.btn-primary {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-dark);
+}
+.btn-primary:hover {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent-soft);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--c-ink);
+}
+.btn-ghost:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+.hero-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+.hero-art .photo-frame {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--c-accent);
+  opacity: 0;
+  animation: photo-in 0.9s var(--ease) forwards;
+}
+.hero-art .photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-art .photo-mansion {
+  top: 0; left: 0;
+  width: 74%; height: 66%;
+  animation-delay: 0.15s;
+}
+.hero-art .photo-apartment {
+  right: 0; bottom: 0;
+  width: 62%; height: 42%;
+  animation-delay: 0.4s;
+  box-shadow: -12px -12px 0 -1px var(--c-bg);
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-art .stat-tag {
+  position: absolute;
+  bottom: 4%;
+  left: -6%;
+  width: min(240px, 66%);
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+.hero-art .stat-tag strong {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--c-accent);
+  line-height: 1.6;
+}
+.hero-art .stat-tag span {
+  font-size: 12px;
+  color: var(--c-ink-soft);
+  line-height: 1.5;
+}
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: var(--sp-lg);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--c-ink-soft);
+}
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 40px;
+  background: var(--c-line);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  animation: cue 1.8s ease-in-out infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(46px); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-art { order: -1; max-width: 340px; margin: 0 auto var(--sp-lg); }
+}
+
+/* ━━━ CONCEPT ━━━ */
+.concept {
+  padding: var(--sp-xxl) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.concept-head {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--sp-xl);
+  margin-bottom: var(--sp-xxl);
+}
+.concept-head h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.concept-head p {
+  font-size: 16px;
+  color: var(--c-ink-soft);
+  align-self: end;
+  max-width: 480px;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.concept-item {
+  padding: 0 var(--sp-lg);
+  border-left: 1px solid var(--c-line);
+}
+.concept-item:first-child { padding-left: 0; }
+.concept-item .num {
+  font-family: var(--font-display);
+  font-size: 46px;
+  color: var(--c-accent-soft);
+  line-height: 1;
+  margin-bottom: var(--sp-md);
+}
+.concept-item h3 {
+  font-size: 21px;
+  margin-bottom: var(--sp-sm);
+}
+.concept-item p {
+  font-size: 15px;
+  color: var(--c-ink-soft);
+}
+
+@media (max-width: 900px) {
+  .concept-head { grid-template-columns: 1fr; }
+  .concept-grid { grid-template-columns: 1fr; row-gap: var(--sp-lg); }
+  .concept-item { border-left: none; border-top: 1px solid var(--c-line); padding: var(--sp-lg) 0 0; }
+  .concept-item:first-child { border-top: none; padding-top: 0; }
+}
+
+/* ━━━ SERVICE ━━━ */
+.service {
+  padding: var(--sp-xxl) 0;
+  background: var(--c-bg-alt);
+  border-bottom: 1px solid var(--c-line);
+}
+.service-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto var(--sp-xxl);
+}
+.service-head .eyebrow { justify-content: center; }
+.service-head h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.service-head p { color: var(--c-ink-soft); font-size: 16px; }
+.service-customer {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-top: 2px solid var(--c-accent);
+  padding: var(--sp-lg) var(--sp-xl);
+}
+.customer-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--c-accent);
+  margin-bottom: var(--sp-md);
+}
+.service-connector {
+  position: relative;
+  height: 56px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.service-connector .stem {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 1px; height: 28px;
+  background: var(--c-line);
+  transform: translateX(-50%);
+}
+.service-connector .branch {
+  position: absolute;
+  top: 28px;
+  left: calc((100% - var(--sp-xl)) / 4);
+  right: calc((100% - var(--sp-xl)) / 4);
+  height: 1px;
+  background: var(--c-line);
+}
+.service-connector .drop {
+  position: absolute;
+  top: 28px;
+  width: 1px; height: 28px;
+  background: var(--c-line);
+}
+.service-connector .drop.left {
+  left: calc((100% - var(--sp-xl)) / 4);
+  transform: translateX(-50%);
+}
+.service-connector .drop.right {
+  right: calc((100% - var(--sp-xl)) / 4);
+  transform: translateX(50%);
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-xl);
+}
+.service-card {
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  padding: var(--sp-xl);
+}
+.service-card .roman {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--c-accent);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--sp-md);
+}
+.service-card h3 {
+  font-size: 26px;
+  margin-bottom: var(--sp-xs);
+}
+.service-card .en-label {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+  margin-bottom: var(--sp-md);
+}
+.service-card > p {
+  font-size: 15px;
+  color: var(--c-ink-soft);
+  margin-bottom: var(--sp-md);
+  padding-bottom: var(--sp-md);
+  border-bottom: 1px solid var(--c-line);
+}
+.service-card ul li,
+.service-customer ul li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  color: var(--c-ink);
+  margin-bottom: 12px;
+}
+.service-card ul li::before,
+.service-customer ul li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 11px;
+  width: 12px; height: 1px;
+  background: var(--c-accent);
+}
+.service-customer ul li {
+  font-size: 18px;
+  padding-left: 26px;
+  margin-bottom: 16px;
+}
+.service-customer ul li::before { top: 13px; }
+.service-customer ul li:last-child { margin-bottom: 0; }
+
+@media (max-width: 900px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-connector .branch,
+  .service-connector .drop.right { display: none; }
+  .service-connector .drop.left {
+    left: 50%;
+    height: 56px;
+  }
+  .service-connector { height: 56px; }
+}
+
+/* ━━━ TRACK RECORD ━━━ */
+.record {
+  background: var(--c-dark);
+  color: var(--c-dark-text);
+  padding: var(--sp-xxl) 0;
+}
+.record .wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--sp-xl);
+  align-items: center;
+}
+.record-figure-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-lg) var(--sp-xl);
+}
+.record-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-xs);
+}
+.record-figure .big-num {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6.2vw, 84px);
+  line-height: 0.9;
+  color: var(--c-accent-soft);
+}
+.record-figure .unit {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--c-dark-soft);
+}
+.record-label {
+  margin-top: var(--sp-md);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--c-dark-text);
+  border-top: 1px solid var(--c-line-dark);
+  padding-top: var(--sp-sm);
+  max-width: 360px;
+}
+.record-side .eyebrow { color: var(--c-accent-soft); }
+.record-side .eyebrow::before { background: var(--c-accent-soft); }
+.record-side h2 {
+  color: var(--c-dark-text);
+  font-size: clamp(26px, 2.6vw, 34px);
+  margin-bottom: var(--sp-md);
+}
+.record-side > p {
+  color: var(--c-dark-soft);
+  font-size: 16px;
+  margin-bottom: var(--sp-lg);
+  max-width: 460px;
+}
+@media (max-width: 900px) {
+  .record .wrap { grid-template-columns: 1fr; }
+}
+
+/* ━━━ PROFILE ━━━ */
+.profile {
+  padding: var(--sp-xxl) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.profile .wrap {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: var(--sp-xxl);
+}
+.profile-head h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: var(--sp-md); }
+.profile-name {
+  margin-top: var(--sp-md);
+}
+.profile-name .jp {
+  font-size: 24px;
+  font-family: var(--font-serif);
+}
+.profile-name .en {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+  margin-top: 4px;
+}
+.profile-role {
+  font-size: 15px;
+  color: var(--c-accent);
+  margin-top: var(--sp-sm);
+  letter-spacing: 0.02em;
+}
+.profile-body > p {
+  font-size: 16px;
+  color: var(--c-ink-soft);
+  margin-bottom: var(--sp-md);
+  max-width: 620px;
+}
+.profile-quote {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--c-ink);
+  border-left: 2px solid var(--c-accent);
+  padding: 4px 0 4px var(--sp-md);
+  margin: var(--sp-lg) 0;
+  max-width: 560px;
+}
+.profile-creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-lg);
+}
+.profile-creds li {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--c-ink-soft);
+  border: 1px solid var(--c-line);
+  padding: 8px 16px;
+}
+
+@media (max-width: 900px) {
+  .profile .wrap { grid-template-columns: 1fr; }
+}
+
+/* ━━━ FLOW ━━━ */
+.flow {
+  padding: var(--sp-xxl) 0;
+  background: var(--c-bg-alt);
+  border-bottom: 1px solid var(--c-line);
+}
+.flow-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto var(--sp-xxl);
+}
+.flow-head .eyebrow { justify-content: center; }
+.flow-head h2 { font-size: clamp(30px, 3.4vw, 44px); margin-bottom: var(--sp-sm); }
+.flow-head p { color: var(--c-ink-soft); font-size: 16px; }
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+.flow-steps::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+  background: var(--c-line);
+}
+.flow-step {
+  position: relative;
+  padding: 0 var(--sp-md);
+  text-align: left;
+}
+.flow-step .step-num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px; height: 60px;
+  background: var(--c-bg-alt);
+  border: 1px solid var(--c-accent);
+  color: var(--c-accent);
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-bottom: var(--sp-md);
+}
+.flow-step h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.flow-step p {
+  font-size: 14px;
+  color: var(--c-ink-soft);
+}
+
+@media (max-width: 900px) {
+  .flow-steps { grid-template-columns: 1fr; row-gap: var(--sp-lg); }
+  .flow-steps::before { display: none; }
+}
+
+/* ━━━ COMPANY ━━━ */
+.company {
+  padding: var(--sp-xxl) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.company .contact-info {
+  max-width: 720px;
+}
+
+/* ━━━ CONTACT ━━━ */
+.contact {
+  padding: var(--sp-xxl) 0;
+  background: var(--c-bg-alt);
+}
+.contact .wrap {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--sp-xxl);
+}
+.contact-info h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: var(--sp-md); }
+.contact-info > p {
+  color: var(--c-ink-soft);
+  font-size: 16px;
+  margin-bottom: var(--sp-lg);
+  max-width: 380px;
+}
+.contact-detail {
+  border-top: 1px solid var(--c-line);
+  padding: var(--sp-sm) 0;
+}
+.contact-detail dt {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--c-accent);
+  margin-bottom: 4px;
+}
+.contact-detail dd {
+  font-size: 16px;
+  color: var(--c-ink);
+  line-height: 1.8;
+}
+.contact-detail dd ul { margin-top: 4px; }
+.contact-detail dd ul li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 6px;
+}
+.contact-detail dd ul li:last-child { margin-bottom: 0; }
+.contact-detail dd ul li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 11px;
+  width: 10px; height: 1px;
+  background: var(--c-accent);
+}
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-md) var(--sp-lg);
+}
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--c-ink-soft);
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--c-ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--c-line);
+  padding: 10px 2px;
+  transition: border-color 0.3s var(--ease);
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--c-accent);
+}
+.form-field textarea { resize: vertical; min-height: 110px; }
+.form-submit {
+  margin-top: var(--sp-sm);
+  align-self: start;
+  background: var(--c-ink);
+  color: var(--c-bg);
+  border: 1px solid var(--c-ink);
+  padding: 16px 34px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  transition: all 0.3s var(--ease);
+}
+.form-submit:hover { background: var(--c-accent); border-color: var(--c-accent); }
+.form-note {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--c-ink-soft);
+  min-height: 20px;
+}
+
+@media (max-width: 900px) {
+  .contact .wrap { grid-template-columns: 1fr; }
+  .contact-form { grid-template-columns: 1fr; }
+}
+
+/* ━━━ RESPONSIVE (base pass; refined in final polish) ━━━ */
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-md);
+    background: var(--c-bg);
+    border-bottom: 1px solid var(--c-line);
+    padding: var(--sp-lg);
+  }
+  .main-nav .header-cta { margin-top: var(--sp-sm); }
+  .nav-toggle { display: flex; z-index: 101; }
+  body.nav-open .main-nav { display: flex; }
+  body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .nav-toggle span { transition: transform 0.25s var(--ease), opacity 0.25s var(--ease); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#hero" class="logo">
+      <span class="logo-en">SEA LION</span>
+      <span class="logo-jp">シーライオンアセットマネジメント合同会社</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#concept">Concept</a>
+      <a href="#service">Service</a>
+      <a href="#record">Track Record</a>
+      <a href="#profile">Profile</a>
+      <a href="#flow">Flow</a>
+      <a href="#company">Company</a>
+      <a href="#contact" class="header-cta">無料相談を予約する</a>
+    </nav>
+    <button class="nav-toggle" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- SECTION: Hero -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">SEA LION ASSET MANAGEMENT</span>
+        <h1>同じ資産背景、<br>同じ経歴のパートナー<br>だからこそ、<br><em>分かることがある。</em></h1>
+        <p>経営者・地主などの資産家や、コンサルタント・医師などの高所得者の方々に、優良不動産をご案内。不動産業界では異色な外資系コンサルティングファーム出身、自身も不動産投資で純資産約5億円を積み上げて来た当事者として、お客様と同じ立場・同じ目線に立ちご提案します。自分自身が買いたいと思えない物件は、紹介しません。</p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn btn-primary">ご相談はこちら</a>
+          <a href="#profile" class="btn btn-ghost">代表プロフィールを見る</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="photo-frame photo-mansion">
+          <img src="images/hero-mansion.jpg" alt="高級タワーマンションの外観">
+        </div>
+        <div class="photo-frame photo-apartment">
+          <img src="images/hero-apartment.jpg" alt="投資用一棟収益アパートの外観">
+        </div>
+        <div class="stat-tag">
+          <strong>15回購入、9回売却<br>税前確定利益3億円超</strong>
+          <span>代表自身の不動産投資売買実績</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">SCROLL</div>
+  </section>
+
+  <!-- SECTION: Concept -->
+  <section class="concept" id="concept">
+    <div class="wrap">
+      <div class="concept-head reveal">
+        <div>
+          <span class="eyebrow">CONCEPT</span>
+          <h2>三つの約束</h2>
+        </div>
+        <p>量産型の仲介とは一線を画す。代表自身が当事者として積み重ねてきた経験を、そのままお客様へのご提案の解像度に変える——それが私たちの姿勢です。</p>
+      </div>
+      <div class="concept-grid reveal-group">
+        <div class="concept-item">
+          <div class="num">01</div>
+          <h3>当事者性</h3>
+          <p>東京大学卒業、外資系コンサルティングファーム出身、会社経営とM&A・および投資不動産の運用を経て純資産規模を5億円に拡大。仲介者である前に、当事者としてリスクを取り資産形成をしてきました。その過程で培った経験を使い、お客様と同じ立場でモノを考えながら伴走します。</p>
+        </div>
+        <div class="concept-item">
+          <div class="num">02</div>
+          <h3>優良不動産のみ</h3>
+          <p>自身が買いたくなる目線の物件のみご案内。目線は都心高級マンション（築浅、利回り3.5%以上）、一棟収益物件（都内新築鉄骨・RC造利回り5.0%以上、新築木造利回り6%以上）。</p>
+        </div>
+        <div class="concept-item">
+          <div class="num">03</div>
+          <h3>深いネットワーク</h3>
+          <p>自身の資産形成過程で培った信頼性の高いネットワークをご紹介。優良な不動産業者、建築業者や、ファイナンシャルアドバイザー、相続専門税理士など。自身の知見に留まらず、多くのプロの力を多角的に活用してご支援します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Service -->
+  <section class="service" id="service">
+    <div class="wrap">
+      <div class="service-head reveal">
+        <span class="eyebrow">SERVICE</span>
+        <h2>二本の柱</h2>
+      </div>
+      <div class="service-customer reveal">
+        <div class="customer-label">お客様</div>
+        <ul>
+          <li>コンサルタント、医師などの高所得者の方々の初期資産形成ニーズ</li>
+          <li>経営者・地主などの資産家の方々の資産拡大・資産保全ニーズ</li>
+        </ul>
+      </div>
+      <div class="service-connector" aria-hidden="true">
+        <div class="stem"></div>
+        <div class="branch"></div>
+        <div class="drop left"></div>
+        <div class="drop right"></div>
+      </div>
+      <div class="service-grid reveal-group">
+        <div class="service-card">
+          <div class="roman">I.</div>
+          <h3>高級マンション仲介</h3>
+          <span class="en-label">Residential Brokerage</span>
+          <p>自己居住用、または相続対策を見据えた物件探しに伴走します。ライフスタイルと資産性、その両立を重視した選定を行います。</p>
+          <ul>
+            <li>都心部の高級レジデンス・タワーレジデンスの仲介</li>
+            <li>資産性・将来の出口を見据えた物件選定</li>
+            <li>売却・住み替えのご相談も一貫して対応</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="roman">II.</div>
+          <h3>一棟収益不動産</h3>
+          <span class="en-label">Investment Advisory</span>
+          <p>一棟収益物件の取得・売却をアドバイザリーします。公開物件では実現できない、好立地と高利回りのバランスの取れた物件を、代表独自のネットワークで探してご提案いたします。</p>
+          <ul>
+            <li>収益一棟マンション・ビルの取得サポート</li>
+            <li>相続・事業承継を見据えた資産組み替え</li>
+            <li>売却タイミングの見極めと出口戦略の設計</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Track Record -->
+  <section class="record" id="record">
+    <div class="wrap">
+      <div class="reveal">
+      <div class="record-figure-group">
+        <div class="record-figure">
+          <span class="big-num">15</span>
+          <span class="unit">回購入</span>
+        </div>
+        <div class="record-figure">
+          <span class="big-num">9</span>
+          <span class="unit">回売却</span>
+        </div>
+        <div class="record-figure">
+          <span class="big-num">3億円+</span>
+          <span class="unit">税前確定利益</span>
+        </div>
+      </div>
+      <div class="record-label">代表自身の不動産投資売買実績</div>
+      </div>
+      <div class="record-side reveal">
+        <span class="eyebrow">TRACK RECORD</span>
+        <h2>数字ではなく、経験として。</h2>
+        <p>仲介の実務経験に加え、自らの資産として15回の購入、9回の売却を行い、税前確定利益3億円超の実績を積み重ねてきました。買い手として、売り手として、双方の立場を知る者だからこそ見える視点を、ご相談に活かします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Profile -->
+  <section class="profile" id="profile">
+    <div class="wrap">
+      <div class="profile-head reveal">
+        <span class="eyebrow">PROFILE</span>
+        <h2>代表プロフィール</h2>
+        <div class="profile-name">
+          <span class="jp">久保 凜太朗</span>
+          <span class="en">Rintaro Kubo</span>
+        </div>
+        <p class="profile-role">シーライオンアセットマネジメント合同会社 代表</p>
+      </div>
+      <div class="profile-body reveal">
+        <p>東京大学公共政策大学院卒業。デロイト トーマツ ファイナンシャルアドバイザリー合同会社にてマネージャーとして勤務した後、シーライオンアセットマネジメント合同会社を設立し代表に就任。親族の不動産管理会社を承継し、1年間で事業再生の後に6倍の価格でM&Aで売却した経験を持つ。</p>
+        <p>その後自身でも高級マンションを中心に投資用の不動産や株式の運用を通じて純資産を5億円規模まで拡大。コンサルタントや医師など高所得層のお客様や、経営者・地主などの資産家のお客様に対して、同じ目線でご相談に乗りながら、自分でも買いたくなるような不動産を当事者目線でご案内しております。</p>
+        <blockquote class="profile-quote">本当に良い不動産との出会いは、人生を変える。</blockquote>
+        <ul class="profile-creds">
+          <li>東京大学公共政策大学院卒</li>
+          <li>デロイト トーマツ FA出身</li>
+          <li>事業再生・M&A 6倍売却実績</li>
+          <li>純資産5億円規模</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Flow -->
+  <section class="flow" id="flow">
+    <div class="wrap">
+      <div class="flow-head reveal">
+        <span class="eyebrow">FLOW</span>
+        <h2>ご相談の流れ</h2>
+        <p>初回のご相談から契約・引き渡しまで、代表本人が一貫して対応します。</p>
+      </div>
+      <div class="flow-steps reveal-group">
+        <div class="flow-step">
+          <div class="step-num">01</div>
+          <h3>ご相談</h3>
+          <p>オンライン、または対面にて、まずはご要望・資産状況をお伺いします。</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">02</div>
+          <h3>ご提案</h3>
+          <p>ヒアリングをもとに、実需・投資それぞれの視点から物件・戦略をご提案します。</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">03</div>
+          <h3>内見・交渉</h3>
+          <p>候補物件の内見に同行し、条件面の交渉まで代表が直接対応します。</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">04</div>
+          <h3>契約・引き渡し</h3>
+          <p>契約手続きから引き渡しまで、窓口を変えることなくサポートします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Company -->
+  <section class="company" id="company">
+    <div class="wrap">
+      <div class="contact-info reveal">
+        <span class="eyebrow">COMPANY PROFILE</span>
+        <h2>会社概要</h2>
+        <dl>
+          <div class="contact-detail">
+            <dt>会社名</dt>
+            <dd>シーライオンアセットマネジメント合同会社</dd>
+          </div>
+          <div class="contact-detail">
+            <dt>代表者</dt>
+            <dd>久保 凜太朗</dd>
+          </div>
+          <div class="contact-detail">
+            <dt>所在地</dt>
+            <dd>〒104-0031<br>東京都中央区京橋3-3-13 平和ビル3号館3F</dd>
+          </div>
+          <div class="contact-detail">
+            <dt>連絡先</dt>
+            <dd>下記のお問い合わせフォームへお願いします</dd>
+          </div>
+          <div class="contact-detail">
+            <dt>設立</dt>
+            <dd>2024年4月1日</dd>
+          </div>
+          <div class="contact-detail">
+            <dt>事業内容</dt>
+            <dd>
+              <ul>
+                <li>不動産の売買、仲介</li>
+                <li>不動産賃貸</li>
+                <li>不動産の有効活用に関するコンサルティング業</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="contact-detail">
+            <dt>宅地建物取引業 免許証番号</dt>
+            <dd>東京都知事(1) 第114008号</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-info reveal">
+        <span class="eyebrow">CONTACT</span>
+        <h2>ご相談・お問い合わせ</h2>
+        <p>物件のご相談、資産全体のご相談、どちらも代表が直接お受けします。まずはお気軽にご連絡ください。</p>
+      </div>
+      <form class="contact-form reveal" id="contact-form">
+        <div class="form-field">
+          <label for="f-name">お名前</label>
+          <input id="f-name" type="text" name="name" required>
+        </div>
+        <div class="form-field">
+          <label for="f-email">メールアドレス</label>
+          <input id="f-email" type="email" name="email" required>
+        </div>
+        <div class="form-field">
+          <label for="f-tel">電話番号</label>
+          <input id="f-tel" type="tel" name="tel">
+        </div>
+        <div class="form-field">
+          <label for="f-category">ご相談内容</label>
+          <select id="f-category" name="category">
+            <option>自己居住用物件</option>
+            <option>投資用一棟収益物件</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="f-message">お問い合わせ詳細</label>
+          <textarea id="f-message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="form-submit">送信する</button>
+        <p class="form-note" id="form-note"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="logo">
+          <span class="logo-en">SEA LION</span>
+          <span class="logo-jp">シーライオンアセットマネジメント合同会社</span>
+        </div>
+        <p class="footer-tagline">同じ資産背景、同じ経歴のパートナーだからこそ、分かることがある。</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h4>MENU</h4>
+          <a href="#concept">Concept</a>
+          <a href="#service">Service</a>
+          <a href="#record">Track Record</a>
+          <a href="#profile">Profile</a>
+          <a href="#flow">Flow</a>
+          <a href="#company">Company</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-nav-col">
+          <h4>CONTACT</h4>
+          <p>お問い合わせフォームより</p>
+          <a href="#contact">ご相談はこちら</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Sea Lion Asset Management LLC.</span>
+      <span>宅地建物取引業　免許証番号：東京都知事(1) 第114008号</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+      document.body.classList.remove('nav-open');
+    }
+  });
+});
+
+// Mobile nav toggle
+const navToggle = document.querySelector('.nav-toggle');
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    document.body.classList.toggle('nav-open');
+  });
+}
+
+// Scroll reveal
+const revealTargets = document.querySelectorAll('.reveal, .reveal-group');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+revealTargets.forEach(el => revealObserver.observe(el));
+
+// Header state on scroll
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('is-scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// Contact form (front-end only demo — wire up to a real backend before launch)
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form-note').textContent = 'お問い合わせありがとうございます。内容を確認のうえ、担当よりご連絡いたします。';
+    contactForm.reset();
+  });
+}
+</script>
+</body>
+</html>
