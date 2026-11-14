@@ -305,6 +305,8 @@ h1, h2, h3, h4 {
   color: var(--c-ink-soft);
   margin-bottom: var(--sp-lg);
 }
+.hero-copy p.hero-sub { margin-bottom: var(--sp-sm); }
+.hero-copy p.hero-promise { color: var(--c-ink); }
 .hero-cta-row {
   display: flex;
   gap: var(--sp-sm);
@@ -604,6 +606,90 @@ h1, h2, h3, h4 {
   .service-connector { height: 56px; }
 }
 
+/* ━━━ TRACK RECORD（取引実績）━━━ */
+.deals {
+  background: var(--c-dark);
+  color: var(--c-dark-text);
+  padding: var(--sp-xxl) 0;
+}
+.deals-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-xl);
+  margin-bottom: var(--sp-xl);
+}
+.deals-head h2 { color: var(--c-dark-text); font-size: clamp(28px, 3vw, 38px); }
+.deals-head p {
+  font-size: 15px;
+  color: var(--c-dark-soft);
+  align-self: end;
+  max-width: 480px;
+}
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-md);
+}
+.deals-area {
+  border: 1px solid var(--c-line-dark);
+  border-top: 1px solid var(--c-accent);
+  background: rgba(255,255,255,0.015);
+  padding: var(--sp-md) var(--sp-md) var(--sp-sm);
+}
+.deals-area .area-en {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--c-accent-soft);
+}
+.deals-area h3 {
+  font-size: 19px;
+  color: var(--c-dark-text);
+  margin: 4px 0 var(--sp-sm);
+}
+.deals-area li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-sm);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--c-dark-text);
+  opacity: 0.88;
+  padding: 10px 0;
+  border-top: 1px solid var(--c-line-dark);
+  break-inside: avoid;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.deals-area li .times,
+.deals-area li .loc {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--c-accent-soft);
+}
+.deals-area li .loc { color: var(--c-dark-soft); font-family: var(--font-sans); font-style: normal; font-size: 12px; }
+.deals-area li .nm { min-width: 0; }
+.deals-area li .nw { white-space: nowrap; }
+.deals-note {
+  margin-top: var(--sp-md);
+  font-size: 12px;
+  color: var(--c-dark-soft);
+}
+@media (max-width: 1100px) {
+  .deals-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .deals-head { grid-template-columns: 1fr; gap: var(--sp-md); }
+}
+@media (max-width: 640px) {
+  .deals-grid { grid-template-columns: 1fr; }
+}
+
 /* ━━━ PROFILE ━━━ */
 .profile {
   padding: var(--sp-xxl) 0;
@@ -865,6 +951,7 @@ h1, h2, h3, h4 {
     <nav class="main-nav">
       <a href="#concept">Concept</a>
       <a href="#service">Service</a>
+      <a href="#record">Track Record</a>
       <a href="#profile">Profile</a>
       <a href="#flow">Flow</a>
       <a href="#company">Company</a>
@@ -883,7 +970,9 @@ h1, h2, h3, h4 {
       <div class="hero-copy">
         <span class="eyebrow">SEA LION ASSET MANAGEMENT</span>
         <h1>同じ景色を<br>見てきたから、<br><em>話せることがある。</em></h1>
-        <p>経営者・地主などの資産家や、コンサルタント・医師などの高所得者の方々に、優良不動産をご案内。不動産業界では異色の外資系コンサルティングファーム出身、自身も不動産投資で10回以上の購入と売却を経て資産形成をしてきた当事者として、お客様と同じ立場・同じ目線に立ちご提案します。自分自身が買いたいと思えない物件は、紹介しません。</p>
+        <p class="hero-sub">経営者・地主などの資産家や、コンサルタント・医師などの高所得者の方々に、優良不動産をご案内します。</p>
+        <p class="hero-sub">代表は不動産業界では異色の外資系コンサルティングファーム出身で、日本プライベートバンカー資格を保有。自らも10回以上の不動産売買を経て資産形成をしてきた当事者として、金融と不動産の両面から、お客様と同じ目線でご提案します。</p>
+        <p class="hero-promise">自分自身が買いたいと思えない物件は、紹介しません。</p>
         <div class="hero-cta-row">
           <a href="#contact" class="btn btn-primary">ご相談はこちら</a>
           <a href="#profile" class="btn btn-ghost">代表プロフィールを見る</a>
@@ -981,6 +1070,111 @@ h1, h2, h3, h4 {
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- SECTION: Track Record（取引実績） -->
+  <section class="deals" id="record">
+    <div class="wrap">
+      <div class="deals-head reveal">
+        <div>
+          <span class="eyebrow">TRACK RECORD</span>
+          <h2>取引実績</h2>
+        </div>
+        <p>湾岸・都心のタワーレジデンスを中心に、代表がこれまでに仲介に携わった主な物件です。同じ建物で繰り返しお取引をいただいている物件も多くあります。</p>
+      </div>
+      <div class="deals-grid reveal-group">
+        <div class="deals-area">
+          <span class="area-en">Harumi / Kachidoki / Tsukishima</span>
+          <h3>晴海・勝どき・月島</h3>
+          <ul>
+            <li><span class="nm">ドゥトゥール</span><span class="times">×5</span></li>
+            <li><span class="nm">晴海フラッグ スカイデュオ</span><span class="times">×4</span></li>
+            <li><span class="nm">ザ・パークハウス 晴海タワーズ クロノレジデンス</span><span class="times">×3</span></li>
+            <li><span class="nm">パークタワー晴海</span><span class="times">×2</span></li>
+            <li><span class="nm">パークタワー勝どきサウス</span><span class="times">×2</span></li>
+            <li><span class="nm">パークタワー勝どきミッド</span></li>
+            <li><span class="nm">パークタワー勝どき</span></li>
+            <li><span class="nm">THE TOKYO TOWERS</span></li>
+            <li><span class="nm">グランドシティタワー月島</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Toyosu / Shinonome</span>
+          <h3>豊洲・東雲</h3>
+          <ul>
+            <li><span class="nm">ベイズタワー&amp;ガーデン</span><span class="times">×3</span></li>
+            <li><span class="nm">スカイズタワー&amp;ガーデン</span></li>
+            <li><span class="nm">シティタワーズ豊洲 ザ・シンボル</span></li>
+            <li><span class="nm">ブランズタワー豊洲</span></li>
+            <li><span class="nm">パークシティ豊洲 ザ・タワー</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Hamamatsucho / Shibaura / Konan</span>
+          <h3>浜松町・芝浦・港南</h3>
+          <ul>
+            <li><span class="nm">芝浦アイランド ケープタワー</span><span class="times">×2</span></li>
+            <li><span class="nm">品川Vタワー</span><span class="times">×2</span></li>
+            <li><span class="nm">ワールドタワーレジデンス</span></li>
+            <li><span class="nm">パークコート浜離宮 ザ・タワー</span></li>
+            <li><span class="nm">ブリリアタワー浜離宮</span></li>
+            <li><span class="nm">プラウドタワー芝浦</span></li>
+            <li><span class="nm">キャピタルマークタワー</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Shirokane / Takanawa / Osaki</span>
+          <h3>白金・三田・高輪・大崎</h3>
+          <ul>
+            <li><span class="nm">白金ザ・スカイ</span><span class="times">×3</span></li>
+            <li><span class="nm">アトラス白金台レジデンス</span><span class="times">×2</span></li>
+            <li><span class="nm">三田ガーデンヒルズ</span></li>
+            <li><span class="nm">ザ・レジデンス三田</span></li>
+            <li><span class="nm">高輪ザ・レジデンス</span></li>
+            <li><span class="nm">パークシティ大崎 ザ・タワー</span></li>
+            <li><span class="nm">ブランズタワー大崎</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Other Tokyo</span>
+          <h3>その他 都内</h3>
+          <ul>
+            <li><span class="nm">サンクタス127</span><span class="loc">新川</span></li>
+            <li><span class="nm">パークハウス 清澄白河タワー</span><span class="loc">清澄白河</span></li>
+            <li><span class="nm">プラウドシティ池袋本町</span><span class="loc">池袋</span></li>
+            <li><span class="nm">パークシティ中野 <span class="nw">ザ・タワー エアーズ</span></span><span class="loc">中野</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Musashi-Kosugi</span>
+          <h3>武蔵小杉</h3>
+          <ul>
+            <li><span class="nm">エクラスタワー武蔵小杉</span><span class="times">×2</span></li>
+            <li><span class="nm">パークシティ武蔵小杉 <span class="nw">ザ・ガーデンタワーズ</span></span><span class="times">×2</span></li>
+            <li><span class="nm">リエトコート武蔵小杉 イーストタワー</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Greater Tokyo</span>
+          <h3>首都圏</h3>
+          <ul>
+            <li><span class="nm">URAWA THE TOWER</span><span class="loc">浦和</span></li>
+            <li><span class="nm">幕張ベイパーク ライズゲートタワー</span><span class="loc">幕張</span></li>
+            <li><span class="nm">アトラスタワー町田</span><span class="loc">町田</span></li>
+          </ul>
+        </div>
+        <div class="deals-area">
+          <span class="area-en">Osaka</span>
+          <h3>関西</h3>
+          <ul>
+            <li><span class="nm">グラングリーン大阪 <span class="nw">THE NORTH RESIDENCE</span></span><span class="loc">梅田</span></li>
+            <li><span class="nm">ザ・パークハウス <span class="nw">中之島タワー</span></span><span class="loc">中之島</span></li>
+            <li><span class="nm">THE KITAHAMA</span><span class="loc">北浜</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="deals-note">※ 一部抜粋・順不同。「×数字」は同一物件での取引回数です。売主様・買主様いずれかの仲介として携わった物件を含みます。</p>
     </div>
   </section>
 
@@ -1141,6 +1335,7 @@ h1, h2, h3, h4 {
           <h4>MENU</h4>
           <a href="#concept">Concept</a>
           <a href="#service">Service</a>
+          <a href="#record">Track Record</a>
           <a href="#profile">Profile</a>
           <a href="#flow">Flow</a>
           <a href="#company">Company</a>
