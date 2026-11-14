@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="シーライオンアセットマネジメント合同会社。コンサルタント・医師などの高所得者、経営者・地主などの富裕層のための、実需高級マンション仲介と一棟収益不動産投資アドバイザリー。">
 <meta property="og:title" content="SEA LION ASSET MANAGEMENT | シーライオンアセットマネジメント合同会社">
-<meta property="og:description" content="同じ景色を見てきたから、話せることがある。代表自身15回購入・9回売却の不動産投資実績を持つ、少数精鋭の不動産アドバイザリー。">
+<meta property="og:description" content="同じ景色を見てきたから、話せることがある。代表自身も10回以上の不動産売買を経験した当事者として伴走する、少数精鋭の不動産アドバイザリー。">
 <meta property="og:image" content="images/og-image.png">
 <meta property="og:type" content="website">
 <title>SEA LION ASSET MANAGEMENT | シーライオンアセットマネジメント合同会社</title>
@@ -433,13 +433,15 @@ h1, h2, h3, h4 {
 }
 .concept-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: var(--sp-xl);
 }
 .concept-item {
   padding: 0 var(--sp-lg);
   border-left: 1px solid var(--c-line);
 }
-.concept-item:first-child { padding-left: 0; }
+.concept-item:nth-child(odd) { padding-left: 0; border-left: none; }
+.concept-item p { max-width: 520px; }
 .concept-item .num {
   font-family: var(--font-display);
   font-size: 46px;
@@ -461,6 +463,7 @@ h1, h2, h3, h4 {
   .concept-grid { grid-template-columns: 1fr; row-gap: var(--sp-lg); }
   .concept-item { border-left: none; border-top: 1px solid var(--c-line); padding: var(--sp-lg) 0 0; }
   .concept-item:first-child { border-top: none; padding-top: 0; }
+  .concept-item:nth-child(odd):not(:first-child) { border-top: 1px solid var(--c-line); padding-top: var(--sp-lg); }
 }
 
 /* ━━━ SERVICE ━━━ */
@@ -601,67 +604,6 @@ h1, h2, h3, h4 {
   .service-connector { height: 56px; }
 }
 
-/* ━━━ TRACK RECORD ━━━ */
-.record {
-  background: var(--c-dark);
-  color: var(--c-dark-text);
-  padding: var(--sp-xxl) 0;
-}
-.record .wrap {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: var(--sp-xl);
-  align-items: center;
-}
-.record-figure-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--sp-lg) var(--sp-xl);
-}
-.record-figure {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-xs);
-}
-.record-figure .big-num {
-  font-family: var(--font-display);
-  font-size: clamp(48px, 6.2vw, 84px);
-  line-height: 0.9;
-  color: var(--c-accent-soft);
-}
-.record-figure .unit {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 16px;
-  color: var(--c-dark-soft);
-}
-.record-label {
-  margin-top: var(--sp-md);
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  color: var(--c-dark-text);
-  border-top: 1px solid var(--c-line-dark);
-  padding-top: var(--sp-sm);
-  max-width: 360px;
-}
-.record-side .eyebrow { color: var(--c-accent-soft); }
-.record-side .eyebrow::before { background: var(--c-accent-soft); }
-.record-side h2 {
-  color: var(--c-dark-text);
-  font-size: clamp(26px, 2.6vw, 34px);
-  margin-bottom: var(--sp-md);
-}
-.record-side > p {
-  color: var(--c-dark-soft);
-  font-size: 16px;
-  margin-bottom: var(--sp-lg);
-  max-width: 460px;
-}
-@media (max-width: 900px) {
-  .record .wrap { grid-template-columns: 1fr; }
-}
-
 /* ━━━ PROFILE ━━━ */
 .profile {
   padding: var(--sp-xxl) 0;
@@ -710,20 +652,6 @@ h1, h2, h3, h4 {
   margin: var(--sp-lg) 0;
   max-width: 560px;
 }
-.profile-creds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-sm);
-  margin-top: var(--sp-lg);
-}
-.profile-creds li {
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--c-ink-soft);
-  border: 1px solid var(--c-line);
-  padding: 8px 16px;
-}
-
 @media (max-width: 900px) {
   .profile .wrap { grid-template-columns: 1fr; }
 }
@@ -937,7 +865,6 @@ h1, h2, h3, h4 {
     <nav class="main-nav">
       <a href="#concept">Concept</a>
       <a href="#service">Service</a>
-      <a href="#record">Track Record</a>
       <a href="#profile">Profile</a>
       <a href="#flow">Flow</a>
       <a href="#company">Company</a>
@@ -956,7 +883,7 @@ h1, h2, h3, h4 {
       <div class="hero-copy">
         <span class="eyebrow">SEA LION ASSET MANAGEMENT</span>
         <h1>同じ景色を<br>見てきたから、<br><em>話せることがある。</em></h1>
-        <p>経営者・地主などの資産家や、コンサルタント・医師などの高所得者の方々に、優良不動産をご案内。不動産業界では異色の外資系コンサルティングファーム出身、自身も不動産投資で15回の購入と9回の売却で資産形成をしてきた当事者として、お客様と同じ立場・同じ目線に立ちご提案します。自分自身が買いたいと思えない物件は、紹介しません。</p>
+        <p>経営者・地主などの資産家や、コンサルタント・医師などの高所得者の方々に、優良不動産をご案内。不動産業界では異色の外資系コンサルティングファーム出身、自身も不動産投資で10回以上の購入と売却を経て資産形成をしてきた当事者として、お客様と同じ立場・同じ目線に立ちご提案します。自分自身が買いたいと思えない物件は、紹介しません。</p>
         <div class="hero-cta-row">
           <a href="#contact" class="btn btn-primary">ご相談はこちら</a>
           <a href="#profile" class="btn btn-ghost">代表プロフィールを見る</a>
@@ -980,7 +907,7 @@ h1, h2, h3, h4 {
       <div class="concept-head reveal">
         <div>
           <span class="eyebrow">CONCEPT</span>
-          <h2>三つの約束</h2>
+          <h2>四つの約束</h2>
         </div>
         <p>不動産仲介の業界では、お客様には高額な不動産をご案内しつつも自分自身では同等の物件を買ったことが無い方も多いです。当社は代表自身が当事者として多数のリスク判断をしてきた経験と、その過程で培った優良業者とのネットワークを基に、お客様に高い解像度で寄り添い、自分でも買いたいと思える優良な不動産をご案内します。</p>
       </div>
@@ -988,7 +915,7 @@ h1, h2, h3, h4 {
         <div class="concept-item">
           <div class="num">01</div>
           <h3>当事者性</h3>
-          <p>外資系コンサルティングファーム出身。不動産管理会社の経営と売却、および投資不動産の15回の売買を経て数億円規模の資産形成をして参りました。仲介者である前に、当事者としてリスクを取り資産形成をしてきた中で培った経験を基に、お客様と同じ立場でモノを考えながら伴走します。</p>
+          <p>外資系コンサルティングファーム出身。不動産管理会社の経営と売却、および投資不動産の10回以上の売買を経て数億円規模の資産形成をして参りました。仲介者である前に、当事者としてリスクを取り資産形成をしてきた中で培った経験を基に、お客様と同じ立場でモノを考えながら伴走します。</p>
         </div>
         <div class="concept-item">
           <div class="num">02</div>
@@ -999,6 +926,11 @@ h1, h2, h3, h4 {
           <div class="num">03</div>
           <h3>深いネットワーク</h3>
           <p>自身の資産形成過程で培った信頼性の高いネットワークをご紹介。優良な不動産業者、建築業者や、ファイナンシャルアドバイザー、相続専門税理士など。自身の知見に留まらず、多くのプロの力を多角的に活用してご支援します。</p>
+        </div>
+        <div class="concept-item">
+          <div class="num">04</div>
+          <h3>金融経済・金融資産も踏まえた<br>トータルバランスでご提案</h3>
+          <p>日本プライベートバンカー資格を保有し、不動産だけでなく金融資産も含めた資産全体のポートフォリオ分析をしながら、どのような不動産を買うべきか・買うべきでないかを議論いたします。不動産はあくまで資産の一部であり、本来金融資産とのバランスで検討しなくてはなりませんが、その両輪で深い議論が出来る不動産業者は決して多くはありません。金融市場の動向も踏まえ、高い専門性を以てアドバイスさせていただきます。</p>
         </div>
       </div>
     </div>
@@ -1012,10 +944,11 @@ h1, h2, h3, h4 {
         <h2>二本の柱</h2>
       </div>
       <div class="service-customer reveal">
-        <div class="customer-label">お客様</div>
+        <div class="customer-label">当社の代表的なお客様</div>
         <ul>
           <li>コンサルタント、医師などの高所得者の方々の初期資産形成ニーズ</li>
-          <li>経営者・地主などの資産家の方々の資産拡大・資産保全ニーズ</li>
+          <li>事業売却を経験されたM&amp;Aリッチな方のハイグレードな自宅購入ニーズ</li>
+          <li>経営者・地主などの資産家の方々の資産拡大・資産保全・相続ニーズ</li>
         </ul>
       </div>
       <div class="service-connector" aria-hidden="true">
@@ -1029,7 +962,7 @@ h1, h2, h3, h4 {
           <div class="roman">I.</div>
           <h3>高級マンション仲介</h3>
           <span class="en-label">Residential Brokerage</span>
-          <p>自己居住用、または相続対策を見据えた物件探しに伴走します。ライフスタイルと資産性、その両立を重視した選定を行います。</p>
+          <p>都心ならではの快適なライフスタイルと、資産としての価値を両立する物件の選定に伴走します。利回りをベースにした分析や、局所的なエリアの需給、マクロ経済動向なども加味しながら、負けにくい物件を見つけに行きます。</p>
           <ul>
             <li>都心部の高級レジデンス・タワーレジデンスの仲介</li>
             <li>資産性・将来の出口を見据えた物件選定</li>
@@ -1051,30 +984,6 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- SECTION: Track Record -->
-  <section class="record" id="record">
-    <div class="wrap">
-      <div class="reveal">
-      <div class="record-figure-group">
-        <div class="record-figure">
-          <span class="big-num">15</span>
-          <span class="unit">回購入</span>
-        </div>
-        <div class="record-figure">
-          <span class="big-num">9</span>
-          <span class="unit">回売却</span>
-        </div>
-      </div>
-      <div class="record-label">代表自身の不動産投資売買実績</div>
-      </div>
-      <div class="record-side reveal">
-        <span class="eyebrow">TRACK RECORD</span>
-        <h2>数字ではなく、経験として。</h2>
-        <p>仲介の実務経験に加え、自らの資産として15回の購入、9回の売却を重ねてきました。買い手として、売り手として、双方の立場を知る者だからこそ見える視点を、ご相談に活かします。</p>
-      </div>
-    </div>
-  </section>
-
   <!-- SECTION: Profile -->
   <section class="profile" id="profile">
     <div class="wrap">
@@ -1091,12 +1000,6 @@ h1, h2, h3, h4 {
         <p>東京大学公共政策大学院卒業。デロイト トーマツ ファイナンシャルアドバイザリー合同会社にてマネージャーとして勤務した後、シーライオンアセットマネジメント合同会社を設立し代表に就任。親族の不動産管理会社を承継し、1年間で事業再生の後に6倍の価格でM&Aで売却した経験を持つ。</p>
         <p>その後自身でも高級マンションを中心に、投資用不動産や株式の運用を通じて資産形成を進める。コンサルタントや医師など高所得層のお客様や、経営者・地主などの資産家のお客様に対して、同じ目線でご相談に乗りながら、自分でも買いたくなるような不動産を当事者目線でご案内しております。</p>
         <blockquote class="profile-quote">本当に良い不動産との出会いは、人生を変える。</blockquote>
-        <ul class="profile-creds">
-          <li>東京大学公共政策大学院卒</li>
-          <li>デロイト トーマツ FA出身</li>
-          <li>事業再生・M&A 6倍売却実績</li>
-          <li>投資用不動産 15回購入・9回売却</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -1238,7 +1141,6 @@ h1, h2, h3, h4 {
           <h4>MENU</h4>
           <a href="#concept">Concept</a>
           <a href="#service">Service</a>
-          <a href="#record">Track Record</a>
           <a href="#profile">Profile</a>
           <a href="#flow">Flow</a>
           <a href="#company">Company</a>
